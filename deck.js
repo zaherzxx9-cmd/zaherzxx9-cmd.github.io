@@ -20,7 +20,7 @@ const deckTpl=w=>{const k=DECK[w.id];return `<section class="dk ${k.kind}" style
 function deckInit(w){const k=DECK[w.id],sec=$('.dk',page),dv=$$('.dv',sec),tx=$('.dkt',sec),nav=$$('.dkn button',sec),n=k.s.length,cl=gsap.utils.clamp(0,1),ez=gsap.parseEase('power2.inOut'),mix=(a,b,f)=>a+(b-a)*f;let cur=-1,pos=0;
  const words=s=>s.split(' ').map(x=>`<span class="w"><span>${x}</span></span>`).join(' ');
  const show=i=>{cur=i;const s=k.s[i];tx.innerHTML=`<h2>${words(t(s[1]))}</h2><p>${t(s[2])}</p>`;nav.forEach((b,j)=>b.setAttribute('aria-current',j==i));gsap.from($$('h2 .w>span',tx),{yPercent:120,duration:.8*D,stagger:.045*D,ease:'expo.out'});gsap.from($('p',tx),{y:24,opacity:0,duration:.7*D,delay:.15*D,ease:'expo.out'})};
- const tick=(_,dt)=>{const r=sec.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;const q=cl(-r.top/Math.max(1,r.height-innerHeight))*n;pos=calm?q:pos+(q-pos)*(1-Math.pow(.002,(dt||16)/1000));
+ const tick=(_,dt)=>{const r=sec.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;const q=cl(-r.top/Math.max(1,r.height-innerHeight))*n;pos=calm?q:pos+(q-pos)*(1-Math.pow(.00002,(dt||16)/1000));
   const i=Math.min(n-1,Math.floor(pos)),f=pos-i,go=i<n-1?ez(cl((f-.62)/.38)):0,p=i+go,c=Math.round(p);if(c!=cur)show(c);
   nav.forEach((b,j)=>b.firstChild.style.setProperty('--p',j<i?1:j==i?cl(f/.9).toFixed(3):0));
   dv.forEach((e,j)=>{const d=j-p,on=d>-1.6&&d<1;e.style.visibility=on?'visible':'hidden';if(!on)return;e.style.zIndex=j;

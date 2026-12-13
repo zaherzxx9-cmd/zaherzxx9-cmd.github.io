@@ -6,7 +6,7 @@ function feedInit(){const sec=$('.fd',page),st=$('.fds',sec),pan=$('.fdp',sec),t
  const move=e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1};if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',move);
  const show=i=>{cur=i;tx.innerHTML=`<h2>${wd(t(FEED[i][0]))}</h2><p>${t(FEED[i][1])}</p>`;nav.forEach((b,j)=>b.setAttribute('aria-current',j==i));gsap.from($$('h2 .w>span',tx),{yPercent:120,duration:.8*D,stagger:.045*D,ease:'expo.out'});gsap.from($('p',tx),{y:24,opacity:0,duration:.7*D,delay:.15*D,ease:'expo.out'})};
  const tick=(_,dt)=>{const r=sec.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;time+=(dt||16)/1000;cx+=(mx-cx)*.06;cy+=(my-cy)*.06;
-  const q=cl(-r.top/Math.max(1,r.height-innerHeight))*n;pos=calm?Math.min(4.6,Math.floor(q)+.6):pos+(q-pos)*(1-Math.pow(.002,(dt||16)/1000));const c=Math.min(4,Math.floor(pos));if(c!=cur)show(c);nav.forEach((b,j)=>b.firstChild.style.setProperty('--p',cl(pos-j).toFixed(3)));
+  const q=cl(-r.top/Math.max(1,r.height-innerHeight))*n;pos=calm?Math.min(4.6,Math.floor(q)+.6):pos+(q-pos)*(1-Math.pow(.00002,(dt||16)/1000));const c=Math.min(4,Math.floor(pos));if(c!=cur)show(c);nav.forEach((b,j)=>b.firstChild.style.setProperty('--p',cl(pos-j).toFixed(3)));
   const W=st.clientWidth,H=st.clientHeight,w0=300,h0=w0*16/9,end=io(cl((pos-3.85)/.75)),big=Math.min(W*.96/(w0*3),H*.92/h0),hh=head.offsetHeight,small=Math.min(W*.8/(w0*3),H*.97/(h0*4*.75+hh+30)),s=mix(big,small,end);
   /* the row in front: 1 at the bottom of the profile, 4 at the top */
   const fr=Math.min(3,Math.floor(pos)),ff=io(cl((pos-fr-.74)/.26)),row=Math.min(3,fr+ff),crop=mix(1,.75,end),rh=h0*crop,focus=mix((3-row+.5)*rh,(4*rh-hh)/2,end),sway=calm?0:Math.sin(time*.6)*2;

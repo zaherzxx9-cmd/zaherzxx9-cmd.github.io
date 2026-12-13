@@ -42,7 +42,7 @@ const DICT={
 const KEEP=['Nearby','Stream','Imagined','Never sleeps','MBC','Photoshop','Premiere','Claude','Firefly, Claude','OBS, HTML'];
 const AR=document.documentElement.dir=='rtl',MISS=new Set,t=s=>!AR||s==null?s:DICT[s]??(KEEP.includes(s)||MISS.add(s),s),tf=(en,ar)=>AR?ar:en,LD=matchMedia('(prefers-reduced-motion: reduce)').matches?.01:1;
 const langBtn=c=>`<button class="lang ${c||''}" data-lang lang="${AR?'en':'ar'}">${AR?'English':'عربي'}</button>`;
-if(AR){document.title='زاهر';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.textContent))}
+if(AR){document.title='Zaher';document.querySelectorAll('[data-t]').forEach(e=>{if(e.textContent!='Zaher')e.textContent=t(e.textContent)})}
 document.querySelector('#langHome').outerHTML=langBtn('home');
 /* the switch: a curtain closes from the button, the page reloads in the other language, the curtain lifts */
 const curtain=w=>{const c=document.createElement('div');c.className='curtain';c.innerHTML=`<b lang="${w}">${w=='ar'?'أهلاً':'Hello'}</b>`;document.body.append(c);return c};
