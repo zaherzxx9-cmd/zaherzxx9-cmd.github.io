@@ -48,8 +48,8 @@ document.querySelector('#langHome').outerHTML=langBtn('home');
 const curtain=w=>{const c=document.createElement('div');c.className='curtain';c.innerHTML=`<b lang="${w}">${w=='ar'?'أهلاً':'Hello'}</b>`;document.body.append(c);return c};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||document.querySelector('.curtain'))return;
  const to=AR?'en':'ar',r=b.getBoundingClientRect(),at=`${r.left+r.width/2}px ${r.top+r.height/2}px`,c=curtain(to),a=document.querySelector('#about');
- try{localStorage.lang=to;sessionStorage.cur=1;if(a&&!a.hidden)sessionStorage.abTop=a.scrollTop/Math.max(1,a.scrollHeight-a.clientHeight)}catch{}
- const u=new URL(location);u.searchParams.delete('lang');if(to=='ar')u.searchParams.set('lang','ar');
+ try{sessionStorage.lang=to;sessionStorage.cur=1;if(a&&!a.hidden)sessionStorage.abTop=a.scrollTop/Math.max(1,a.scrollHeight-a.clientHeight)}catch{}
+ const u=new URL(location);u.searchParams.delete('lang');
  gsap.fromTo(c,{clipPath:`circle(0px at ${at})`},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${at})`,duration:.75*LD,ease:'expo.inOut'});
  gsap.from(c.firstChild,{yPercent:60,scale:.7,opacity:0,duration:.6*LD,delay:.25*LD,ease:'expo.out',onComplete(){history.replaceState(null,'',u);location.reload()}})});
 if(document.documentElement.classList.contains('cur')){const c=curtain(AR?'ar':'en');document.documentElement.classList.remove('cur');try{sessionStorage.removeItem('cur')}catch{}
